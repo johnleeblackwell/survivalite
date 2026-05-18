@@ -1,0 +1,66 @@
+---
+import { SITE_NAME, SCENARIOS } from '../lib/constants';
+---
+
+<header class="bg-charcoal text-parchment sticky top-0 z-50 border-b border-od-green">
+  <div class="max-w-6xl mx-auto px-4">
+    <nav class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2 font-heading font-bold text-xl tracking-tight">
+        <span class="text-safety-orange">&#9888;</span>
+        <span>{SITE_NAME}</span>
+        <span class="text-xs text-tan font-normal hidden sm:inline">Prepared. Not Scared.</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-heading">
+        <a href="/categories" class="hover:text-safety-orange transition-colors">Categories</a>
+        <div class="relative group">
+          <button class="hover:text-safety-orange transition-colors flex items-center gap-1">
+            Scenarios
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute top-full right-0 mt-2 w-64 bg-charcoal-light border border-od-green rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            {SCENARIOS.map(s => (
+              <a href={`/scenarios/${s.slug}`} class="block px-4 py-3 hover:bg-od-green-dark first:rounded-t-lg last:rounded-b-lg transition-colors">
+                <div class="font-semibold text-sm">{s.icon} {s.name}</div>
+                <div class="text-xs text-tan mt-0.5">{s.tagline}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+        <a href="/blog" class="hover:text-safety-orange transition-colors">Blog</a>
+        <a href="/cart" class="hover:text-safety-orange transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          Cart
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="/search" class="p-2 hover:text-safety-orange transition-colors" aria-label="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 hover:text-safety-orange transition-colors" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-charcoal-light border-t border-od-green">
+    <div class="px-4 py-3 space-y-2 text-sm">
+      <a href="/categories" class="block py-2 hover:text-safety-orange">Categories</a>
+      {SCENARIOS.map(s => (
+        <a href={`/scenarios/${s.slug}`} class="block py-2 hover:text-safety-orange">{s.icon} {s.name}</a>
+      ))}
+      <a href="/blog" class="block py-2 hover:text-safety-orange">Blog</a>
+      <a href="/cart" class="block py-2 hover:text-safety-orange">Cart</a>
+      <a href="/search" class="block py-2 hover:text-safety-orange">Search</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    menu?.classList.toggle('hidden');
+  });
+</script>

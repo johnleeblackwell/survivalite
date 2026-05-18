@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(p => ({
+    params: { slug: p.data.slug },
+    props: { post: p },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { data } = post;
+
+const recentPosts = (await getCollection('posts'))
+  .filter(p => p.data.slug !== data.slug)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<Layout title={data.title} description={data.excerpt}>
+  <article class="max-w-4xl mx-auto px-4 py-12">
+    <div class="mb-8">
+      <a href="/blog" class="text-sm text-charcoal-light hover:text-od-green">&larr; Back to Blog</a>
+      <h1 class="text-3xl md:text-4xl font-heading font-bold mt-4 mb-3">{data.title}</h1>
+      <div class="flex items-center gap-3 text-sm text-charcoal-light">
+        <time>{data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+        {data.tags && data.tags.length > 0 && (
+          <>
+            <span>·</span>
+            <div class="flex gap-1.5">
+              {data.tags.map(tag => (
+                <span class="text-xs bg-od-green/5 text-od-green-dark px-2 py-0.5 rounded">{tag}</span>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+
+    <div class="prose prose-lg max-w-none">
+      <Content />
+    </div>
+
+    <!-- Disclosure -->
+    <div class="mt-12 p-4 bg-tan-light/30 rounded-xl border border-tan-light text-xs text-charcoal-light">
+      <p>This post may contain affiliate links. As an Amazon Associate, eBay Partner, and Awin affiliate, we earn from qualifying purchases. <a href="/disclosure" class="underline hover:text-od-green">Full disclosure</a>.</p>
+    </div>
+
+    <!-- Recent Posts -->
+    {recentPosts.length > 0 && (
+      <div class="mt-12 pt-12 border-t border-tan-light">
+        <h2 class="text-xl font-heading font-bold mb-4">Recent Intel</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {recentPosts.map(rp => (
+            <a href={`/blog/${rp.data.slug}`} class="group bg-white border border-tan-light rounded-xl p-4 hover:shadow-md transition-all">
+              <time class="text-xs text-charcoal-light">{rp.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+              <h3 class="font-heading font-semibold mt-1 group-hover:text-od-green transition-colors">{rp.data.title}</h3>
+              <p class="text-xs text-charcoal-light mt-1 line-clamp-2">{rp.data.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </article>
+</Layout>

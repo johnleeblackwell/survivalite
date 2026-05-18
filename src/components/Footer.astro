@@ -1,0 +1,46 @@
+---
+import { SITE_NAME } from '../lib/constants';
+---
+
+<footer class="bg-charcoal text-parchment mt-20">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 font-heading font-bold text-lg mb-3">
+          <span class="text-safety-orange">&#9888;</span>
+          {SITE_NAME}
+        </div>
+        <p class="text-sm text-tan leading-relaxed">
+          UK preppers preparing for grid collapse, supply chain failure, and asymmetric threats.
+          We review and recommend survival gear so you're ready before it happens.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-semibold text-sm uppercase tracking-wider mb-3">Scenarios</h4>
+        <ul class="space-y-2 text-sm text-tan">
+          <li><a href="/scenarios/grid-collapse" class="hover:text-safety-orange transition-colors">Grid Collapse</a></li>
+          <li><a href="/scenarios/supply-chain-collapse" class="hover:text-safety-orange transition-colors">Supply Chain Collapse</a></li>
+          <li><a href="/scenarios/communications-failure" class="hover:text-safety-orange transition-colors">Communications Failure</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading font-semibold text-sm uppercase tracking-wider mb-3">Legal</h4>
+        <ul class="space-y-2 text-sm text-tan">
+          <li><a href="/about" class="hover:text-safety-orange transition-colors">About</a></li>
+          <li><a href="/contact" class="hover:text-safety-orange transition-colors">Contact</a></li>
+          <li><a href="/disclosure" class="hover:text-safety-orange transition-colors">Affiliate Disclosure</a></li>
+          <li><a href="/privacy" class="hover:text-safety-orange transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-safety-orange transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-od-green-dark mt-8 pt-8 text-center text-xs text-tan">
+      <p>{SITE_NAME} is a participant in the Amazon EU Associates Programme, eBay Partner Network, and Awin.
+      We earn from qualifying purchases. Prices and availability are accurate as of the time of publication.</p>
+      <p class="mt-2">&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

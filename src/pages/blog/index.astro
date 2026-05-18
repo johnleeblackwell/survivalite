@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const allTags = [...new Set(posts.flatMap(p => p.data.tags || []))].sort();
+---
+
+<Layout title="Survival Blog — Grid Collapse, Prepping & Gear Reviews">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-2">Survival Intel Blog</h1>
+    <p class="text-charcoal-light mb-8">Threat analysis, gear reviews, and preparation guides for the coming crisis.</p>
+
+    {allTags.length > 0 && (
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="text-xs text-charcoal-light font-semibold">Tags:</span>
+        {allTags.map(tag => (
+          <span class="text-xs bg-parchment-dark border border-tan-light px-2.5 py-1 rounded-full text-charcoal-light">{tag}</span>
+        ))}
+      </div>
+    )}
+
+    {posts.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map(post => (
+          <a href={`/blog/${post.data.slug}`} class="group bg-white border border-tan-light rounded-xl overflow-hidden hover:shadow-lg hover:border-od-green transition-all">
+            {post.data.featuredImage && (
+              <div class="aspect-[16/9] bg-charcoal-light flex items-center justify-center text-parchment/20 text-sm">
+                [ {post.data.title.substring(0, 25)} ]
+              </div>
+            )}
+            <div class="p-5">
+              <time class="text-xs text-charcoal-light">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+              <h2 class="font-heading font-semibold mt-1 group-hover:text-od-green transition-colors">{post.data.title}</h2>
+              <p class="text-sm text-charcoal-light mt-2 line-clamp-2">{post.data.excerpt}</p>
+              {post.data.tags && post.data.tags.length > 0 && (
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  {post.data.tags.map(tag => (
+                    <span class="text-xs bg-od-green/5 text-od-green-dark px-2 py-0.5 rounded">{tag}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-16 bg-parchment-dark rounded-xl">
+        <p class="text-charcoal-light">Blog posts coming soon. We're preparing the most critical guides first.</p>
+        <p class="text-xs text-charcoal-light mt-2">Sign up for the newsletter to be notified when we publish.</p>
+      </div>
+    )}
+  </div>
+</Layout>

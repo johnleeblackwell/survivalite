@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Privacy Policy">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-6">Privacy Policy</h1>
+    <div class="prose prose-lg max-w-none text-charcoal-light">
+      <p>Survivalite respects your privacy. This policy explains how we handle your data.</p>
+
+      <h2>Information We Collect</h2>
+      <p><strong>We collect no personal data by default.</strong> Survivalite is a static website. We do not use cookies, tracking scripts, or analytics services (unless explicitly stated in future).</p>
+      <p>If you use our contact form, the information you provide (name, email, message) is transmitted to us via Netlify Forms. This data is used solely to respond to your enquiry and is never shared with third parties.</p>
+
+      <h2>Third-Party Links</h2>
+      <p>Our site contains affiliate links to external retailers (Amazon, eBay, Cotswold Outdoor, Go Outdoors, SurvivalAids, PreppersShop). These sites have their own privacy policies. We encourage you to review them.</p>
+
+      <h2>Data Security</h2>
+      <p>As a static site, we store no user data on our servers. Contact form submissions are handled securely by Netlify.</p>
+
+      <h2>Your Rights</h2>
+      <p>Under UK GDPR, you have the right to:</p>
+      <ul>
+        <li>Request access to any personal data we hold about you</li>
+        <li>Request deletion of your data</li>
+        <li>Object to processing of your data</li>
+      </ul>
+      <p>To exercise these rights, <a href="/contact" class="text-od-green underline">contact us</a>.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We may update this policy from time to time. The latest version will always be published on this page.</p>
+
+      <p class="text-sm mt-8"><em>Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</em></p>
+    </div>
+  </div>
+</Layout>

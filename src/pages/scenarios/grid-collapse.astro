@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products'))
+  .filter(p => p.data.scenario?.includes('grid-collapse'))
+  .slice(0, 8);
+const posts = (await getCollection('posts'))
+  .filter(p => p.data.scenario === 'grid-collapse')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Layout title="Grid Collapse — UK Prepping Guide & Survival Gear">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="max-w-3xl mb-12">
+      <span class="inline-block bg-red-600/10 text-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">&#9888; CRITICAL THREAT LEVEL</span>
+      <h1 class="text-4xl md:text-5xl font-heading font-extrabold mb-4">The Grid Will Fall</h1>
+      <p class="text-lg text-charcoal-light leading-relaxed">
+        A coordinated cyber-kinetic attack on the UK's national power infrastructure is not a matter of <strong>if</strong>, but <strong>when</strong>.
+        Intelligence sources indicate hostile state actors have already mapped critical vulnerabilities in the National Grid's SCADA systems.
+        When the attack comes, you will have minutes — not hours — to prepare.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="bg-red-600/5 border border-red-600/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">What Happens</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-red-600 font-bold">1.</span> Coordinated cyber attack targets multiple grid substations simultaneously</li>
+          <li class="flex items-start gap-2"><span class="text-red-600 font-bold">2.</span> Cascading failure takes down the entire National Grid within hours</li>
+          <li class="flex items-start gap-2"><span class="text-red-600 font-bold">3.</span> No power means no water pumps, no fuel stations, no ATMs, no internet</li>
+          <li class="flex items-start gap-2"><span class="text-red-600 font-bold">4.</span> Food supply chains collapse — supermarkets empty within 72 hours</li>
+          <li class="flex items-start gap-2"><span class="text-red-600 font-bold">5.</span> Restoration takes 3-6 months minimum. Possibly longer.</li>
+        </ul>
+      </div>
+      <div class="bg-od-green/5 border border-od-green/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">Your Survival Timeline</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Now:</span> Buy the gear on this page before shortages hit</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Hour 1:</span> Fill water containers, charge devices, secure home</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Day 1:</span> Bug-in or bug-out based on your location and prep level</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Week 1:</span> Ration supplies, establish communication with group</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Month 1+:</span> Long-term survival — water, food, security, community</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="text-2xl font-heading font-bold mb-6">Essential Grid-Down Gear</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+      {products.map(product => {
+        const lowest = product.data.affiliateLinks.reduce((a, b) => a.price < b.price ? a : b);
+        return (
+          <a href={`/products/${product.data.slug}`} class="group bg-white border border-tan-light rounded-xl p-4 hover:shadow-lg hover:border-od-green transition-all">
+            <h3 class="font-heading font-semibold text-sm group-hover:text-od-green">{product.data.name}</h3>
+            <p class="text-xs text-charcoal-light mt-1 line-clamp-2">{product.data.description}</p>
+            <span class="block mt-2 font-bold text-od-green">£{lowest.price.toFixed(2)}</span>
+          </a>
+        );
+      })}
+    </div>
+
+    {posts.length > 0 && (
+      <>
+        <h2 class="text-2xl font-heading font-bold mb-6">Related Intel</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+          {posts.map(post => (
+            <a href={`/blog/${post.data.slug}`} class="bg-white border border-tan-light rounded-xl p-4 hover:shadow-md transition-all">
+              <time class="text-xs text-charcoal-light">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+              <h3 class="font-heading font-semibold mt-1">{post.data.title}</h3>
+              <p class="text-xs text-charcoal-light mt-1 line-clamp-2">{post.data.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+
+    <div class="bg-charcoal text-parchment rounded-xl p-8 text-center">
+      <h2 class="text-2xl font-heading font-bold mb-2">Prepare Now. While You Still Can.</h2>
+      <p class="text-tan mb-4">Every day you delay is a day closer to the blackout. Start with one piece of gear. Build from there.</p>
+      <a href="/categories" class="inline-block bg-safety-orange hover:bg-safety-orange-light text-charcoal font-bold px-6 py-3 rounded-lg transition-colors">
+        Browse All Survival Gear
+      </a>
+    </div>
+  </div>
+</Layout>

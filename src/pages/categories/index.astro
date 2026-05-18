@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const categories = (await getCollection('categories'))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Survival Gear Categories">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-2">Survival Gear Categories</h1>
+    <p class="text-charcoal-light mb-10">Everything you need to survive grid collapse, supply chain failure, and communications blackout.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {categories.map(cat => (
+        <a href={`/categories/${cat.data.slug}`} class="group bg-white rounded-xl border border-tan-light p-6 hover:border-od-green hover:shadow-lg transition-all">
+          <h2 class="font-heading text-xl font-bold group-hover:text-od-green transition-colors">{cat.data.name}</h2>
+          <p class="text-sm text-charcoal-light mt-2">{cat.data.description}</p>
+          {cat.data.threat && (
+            <span class="inline-block mt-3 text-xs font-semibold text-safety-orange uppercase tracking-wider">
+              Threat: {cat.data.threat.replace(/-/g, ' ')}
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SearchBar from '../components/SearchBar.jsx';
+import { getCollection } from 'astro:content';
+
+const allProducts = await getCollection('products');
+const initialProducts = allProducts.map(p => ({
+  slug: p.data.slug,
+  name: p.data.name,
+  description: p.data.description,
+  category: p.data.category,
+  brand: p.data.brand,
+  affiliateLinks: p.data.affiliateLinks,
+}));
+---
+
+<Layout title="Search Survival Gear">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-heading font-bold mb-2">Search Survival Gear</h1>
+    <p class="text-charcoal-light mb-8">Find the gear you need across {initialProducts.length} products and 6 stores.</p>
+    <SearchBar client:load initialResults={[]} />
+  </div>
+</Layout>

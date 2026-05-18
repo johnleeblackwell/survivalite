@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products'))
+  .filter(p => p.data.scenario?.includes('supply-chain-collapse'))
+  .slice(0, 8);
+---
+
+<Layout title="Supply Chain Collapse — UK Prepping Guide & Survival Gear">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="max-w-3xl mb-12">
+      <span class="inline-block bg-amber-600/10 text-amber-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">&#9888; ELEVATED THREAT LEVEL</span>
+      <h1 class="text-4xl md:text-5xl font-heading font-extrabold mb-4">When the Shelves Stay Empty</h1>
+      <p class="text-lg text-charcoal-light leading-relaxed">
+        The UK imports 40% of its food. The just-in-time supply chain means most supermarkets have only 72 hours of stock.
+        A cyber attack on shipping ports, a fuel shortage crippling logistics, or a geopolitical crisis cutting off imports
+        will empty supermarket shelves within days. Here's how to prepare.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="bg-amber-600/5 border border-amber-600/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">The Collapse Chain</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">1.</span> Port closures or fuel shortages halt delivery trucks</li>
+          <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">2.</span> Supermarkets cannot restock — bare shelves within 72 hours</li>
+          <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">3.</span> Panic buying accelerates the collapse</li>
+          <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">4.</span> No fresh food, then no dry goods, then no medicine</li>
+          <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">5.</span> Civil unrest follows as hunger sets in</li>
+        </ul>
+      </div>
+      <div class="bg-od-green/5 border border-od-green/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">Your Supply Chain Prep</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Staggered buying:</span> Add 5-10 items extra per weekly shop</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">3-month goal:</span> Build a 90-day food and water reserve</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Rotation:</span> Use oldest stock first, replace with new</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Diversify:</span> Freeze-dried, tinned, dried staples, and a garden</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Water:</span> Store 4L per person per day minimum</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="text-2xl font-heading font-bold mb-6">Essential Supply Chain Gear</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+      {products.map(product => {
+        const lowest = product.data.affiliateLinks.reduce((a, b) => a.price < b.price ? a : b);
+        return (
+          <a href={`/products/${product.data.slug}`} class="group bg-white border border-tan-light rounded-xl p-4 hover:shadow-lg hover:border-od-green transition-all">
+            <h3 class="font-heading font-semibold text-sm group-hover:text-od-green">{product.data.name}</h3>
+            <p class="text-xs text-charcoal-light mt-1 line-clamp-2">{product.data.description}</p>
+            <span class="block mt-2 font-bold text-od-green">£{lowest.price.toFixed(2)}</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="bg-charcoal text-parchment rounded-xl p-8 text-center">
+      <p class="text-lg font-heading font-bold mb-2">Start with a 72-hour supply. Build to 30 days. Then 90.</p>
+      <p class="text-tan mb-4">The best time to stock up was last month. The second best time is now.</p>
+      <a href="/categories/long-term-food" class="inline-block bg-safety-orange hover:bg-safety-orange-light text-charcoal font-bold px-6 py-3 rounded-lg transition-colors">
+        Shop Food Storage
+      </a>
+    </div>
+  </div>
+</Layout>

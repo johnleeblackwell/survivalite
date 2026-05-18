@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products'))
+  .filter(p => p.data.scenario?.includes('communications-failure'))
+  .slice(0, 8);
+---
+
+<Layout title="Communications Failure — Stay Connected When the Internet Dies">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="max-w-3xl mb-12">
+      <span class="inline-block bg-blue-600/10 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">&#9888; ELEVATED THREAT LEVEL</span>
+      <h1 class="text-4xl md:text-5xl font-heading font-extrabold mb-4">When the Screens Go Dark</h1>
+      <p class="text-lg text-charcoal-light leading-relaxed">
+        The internet, mobile networks, and landlines all depend on electricity. When the grid falls,
+        so does your ability to call for help, coordinate with family, or know what's happening beyond
+        your front door. In an asymmetric war scenario, communications infrastructure is a primary target.
+        Here's how to stay connected when the networks die.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="bg-blue-600/5 border border-blue-600/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">What Will Fail</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">1.</span> Mobile phone masts have 2-4 hours of backup battery</li>
+          <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">2.</span> Fibre exchanges have backup generators — for a few days</li>
+          <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">3.</span> Satellite phones are expensive and monitored</li>
+          <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">4.</span> Internet infrastructure is a prime cyber target</li>
+          <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">5.</span> Radio becomes the only reliable medium</li>
+        </ul>
+      </div>
+      <div class="bg-od-green/5 border border-od-green/20 rounded-xl p-6">
+        <h2 class="font-heading font-bold text-xl mb-3">Your Comms Strategy</h2>
+        <ul class="space-y-2 text-sm text-charcoal-light">
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Short range (1-5 mi):</span> PMR446 walkie-talkies (no license needed)</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Medium range (5-20 mi):</span> Ham radio (license required — get it now)</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Long range (global):</span> Shortwave radio for receiving information</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Information:</span> Emergency broadcast radio (battery/crank powered)</li>
+          <li class="flex items-start gap-2"><span class="text-od-green font-bold">Signals:</span> Whistles, signal mirrors, flags for visual comms</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="text-2xl font-heading font-bold mb-6">Essential Comms Gear</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+      {products.map(product => {
+        const lowest = product.data.affiliateLinks.reduce((a, b) => a.price < b.price ? a : b);
+        return (
+          <a href={`/products/${product.data.slug}`} class="group bg-white border border-tan-light rounded-xl p-4 hover:shadow-lg hover:border-od-green transition-all">
+            <h3 class="font-heading font-semibold text-sm group-hover:text-od-green">{product.data.name}</h3>
+            <p class="text-xs text-charcoal-light mt-1 line-clamp-2">{product.data.description}</p>
+            <span class="block mt-2 font-bold text-od-green">£{lowest.price.toFixed(2)}</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="bg-charcoal text-parchment rounded-xl p-8 text-center">
+      <p class="text-lg font-heading font-bold mb-2">A Baofeng costs £30. Your family's safety is priceless.</p>
+      <p class="text-tan mb-4">Get your ham radio license (Foundation level) — it takes one weekend. Then buy the gear.</p>
+      <a href="/products/baofeng-uv5r" class="inline-block bg-safety-orange hover:bg-safety-orange-light text-charcoal font-bold px-6 py-3 rounded-lg transition-colors">
+        Baofeng UV-5R — £29.99
+      </a>
+    </div>
+  </div>
+</Layout>

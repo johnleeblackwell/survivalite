@@ -1,0 +1,263 @@
+[
+  {
+    "id": "jackery-explorer-300",
+    "name": "Jackery Explorer 300 Portable Power Station",
+    "slug": "jackery-explorer-300",
+    "category": "off-grid-power",
+    "brand": "Jackery",
+    "description": "Essential portable power station for grid-down scenarios. 293Wh capacity with pure sine wave inverter. Charges from solar panels in 4-5 hours. Keep phones, radios, medical devices, and small appliances running when the grid fails.",
+    "rating": 4.7,
+    "featured": true,
+    "scenario": ["grid-collapse", "supply-chain-collapse"],
+    "image": "/images/products/jackery-300.jpg",
+    "specs": {
+      "capacity": "293Wh (80,000mAh)",
+      "output": "200W (pure sine wave AC)",
+      "solar_input": "100W max",
+      "weight": "7.1kg",
+      "outlets": "AC, USB-C PD, USB-A, 12V car port",
+      "recharge": "AC wall / solar panel / car charger"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B08M41SVRR?tag=survivalite-21", "price": 449.00, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=jackery+explorer+300&_sacat=0", "price": 429.99, "currency": "GBP" },
+      { "store": "Go Outdoors", "url": "https://www.gooutdoors.co.uk/search?q=jackery+300", "price": 449.00, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "lifestraw-personal-filter",
+    "name": "LifeStraw Personal Water Filter",
+    "slug": "lifestraw-personal-filter",
+    "category": "water-purification",
+    "brand": "LifeStraw",
+    "description": "The gold standard of personal water filtration. Removes 99.9999% of waterborne bacteria, 99.9% of protozoa, and filters microplastics down to 0.2 microns. One filter lasts for 4,000 litres. No chemicals, no batteries, no pumping.",
+    "rating": 4.8,
+    "featured": true,
+    "scenario": ["supply-chain-collapse", "grid-collapse"],
+    "image": "/images/products/lifestraw.jpg",
+    "specs": {
+      "filter_lifespan": "4,000 litres",
+      "filtration_micron": "0.2 microns",
+      "removes": "Bacteria (99.9999%), Protozoa (99.9%), Microplastics",
+      "weight": "57g",
+      "dimensions": "28cm x 2.5cm",
+      "no_chemicals": "Yes — no chemicals or batteries needed"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B006QF3TW4?tag=survivalite-21", "price": 19.95, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=lifestraw+personal+water+filter", "price": 18.50, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=lifestraw", "price": 21.95, "currency": "GBP" },
+      { "store": "PreppersShop UK", "url": "https://preppersshop.co.uk/search?q=lifestraw", "price": 19.50, "currency": "GBP" },
+      { "store": "Cotswold Outdoor", "url": "https://www.cotswoldoutdoor.com/search?q=lifestraw", "price": 22.00, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "mountain-house-72hr-bucket",
+    "name": "Mountain House 72-Hour Emergency Food Bucket",
+    "slug": "mountain-house-72hr-bucket",
+    "category": "long-term-food",
+    "brand": "Mountain House",
+    "description": "72-hour emergency food supply with 28 servings of freeze-dried meals. Just add water. 30-year shelf life. Includes breakfast, lunch, dinner, and dessert varieties.",
+    "rating": 4.6,
+    "featured": true,
+    "scenario": ["supply-chain-collapse", "grid-collapse"],
+    "image": "/images/products/mountain-house-bucket.jpg",
+    "specs": {
+      "servings": "28 (2,200+ calories per day)",
+      "shelf_life": "30 years",
+      "preparation": "Just add boiling water",
+      "includes": "Breakfast skillet, chilli mac, chicken teriyaki, rice & chicken, strawberry muesli, scrambled eggs",
+      "weight": "4.5kg",
+      "packaging": "Heavy-duty bucket with handle"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B01N4A1H8R?tag=survivalite-21", "price": 89.95, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=mountain+house+72+hour+bucket", "price": 84.99, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=mountain+house", "price": 94.95, "currency": "GBP" },
+      { "store": "PreppersShop UK", "url": "https://preppersshop.co.uk/search?q=mountain+house", "price": 87.50, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "baofeng-uv5r",
+    "name": "Baofeng UV-5R Dual Band Ham Radio",
+    "slug": "baofeng-uv5r",
+    "category": "communications",
+    "brand": "Baofeng",
+    "description": "The prepper's go-to handheld radio. Dual-band VHF/UHF, 4-5W output, 128 channels, built-in flashlight and FM radio. When the mobile network collapses and the internet dies, this is how you communicate.",
+    "rating": 4.4,
+    "featured": false,
+    "scenario": ["communications-failure", "grid-collapse"],
+    "image": "/images/products/baofeng-uv5r.jpg",
+    "specs": {
+      "frequency_range": "VHF 136-174MHz / UHF 400-520MHz",
+      "power_output": "4-5W",
+      "channels": "128",
+      "battery": "1800mAh Li-ion",
+      "range": "3-10 miles (depending on terrain)",
+      "includes": "Radio, battery, charger, antenna, earpiece, belt clip"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B007H4VT7A?tag=survivalite-21", "price": 29.99, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=baofeng+uv-5r", "price": 27.99, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=baofeng", "price": 34.95, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "surviveware-first-aid-kit",
+    "name": "Surviveware Comprehensive First Aid Kit",
+    "slug": "surviveware-first-aid-kit",
+    "category": "medical-first-aid",
+    "brand": "Surviveware",
+    "description": "A comprehensive 300-piece first aid kit organised by injury type. When the NHS is overwhelmed, this kit covers everything from minor cuts to major trauma. Waterproof Molle pouch with clearly labelled compartments.",
+    "rating": 4.7,
+    "featured": false,
+    "scenario": ["grid-collapse", "supply-chain-collapse"],
+    "image": "/images/products/surviveware-kit.jpg",
+    "specs": {
+      "pieces": "300",
+      "bag_material": "Waterproof 600D polyester",
+      "compartments": "Clearly labelled (Burns, Cuts, Medication, Instruments, Emergency)",
+      "includes": "Bandages, gauze, tape, scissors, tweezers, CPR mask, splinter remover, medication, burn cream, cold pack, emergency blanket",
+      "weight": "1.2kg",
+      "attachment": "MOLLE compatible"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B01N12VDM2?tag=survivalite-21", "price": 49.99, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=surviveware+first+aid+kit", "price": 47.99, "currency": "GBP" },
+      { "store": "PreppersShop UK", "url": "https://preppersshop.co.uk/search?q=surviveware", "price": 52.00, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "prepared4x-bugout-bag",
+    "name": "Prepared4X 72-Hour Bug-Out Bag",
+    "slug": "prepared4x-bugout-bag",
+    "category": "bug-out-gear",
+    "brand": "Prepared4X",
+    "description": "A fully pre-loaded 72-hour bug-out bag with 65 survival items. Grab it and go when you have 15 minutes to evacuate. Includes shelter, water filtration, fire starting, first aid, food bars, and more.",
+    "rating": 4.5,
+    "featured": true,
+    "scenario": ["grid-collapse", "supply-chain-collapse"],
+    "image": "/images/products/prepared4x-bag.jpg",
+    "specs": {
+      "capacity": "72 hours",
+      "items_included": "65",
+      "bag_type": "Military-grade Molle backpack",
+      "weight": "8.2kg (fully loaded)",
+      "includes": "Shelter, water filter, fire starter, first aid, food bars, multi-tool, flashlight, whistle, emergency blanket, compass, paracord, hygiene kit",
+      "warranty": "Lifetime"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B07PN8X9QY?tag=survivalite-21", "price": 149.99, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=prepared4x+bug+out+bag", "price": 139.99, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=bug+out+bag", "price": 159.95, "currency": "GBP" },
+      { "store": "PreppersShop UK", "url": "https://preppersshop.co.uk/search?q=bug+out+bag", "price": 144.99, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "sol-emergency-bivvy",
+    "name": "SOL Emergency Bivvy (Survival Outdoor Lightweight)",
+    "slug": "sol-emergency-bivvy",
+    "category": "shelter-warmth",
+    "brand": "SOL",
+    "description": "Your last line of defence against hypothermia in a grid-down scenario. Weighs just 85g but reflects 90% of body heat. Waterproof, windproof, and compact enough to live in any bug-out bag.",
+    "rating": 4.6,
+    "featured": false,
+    "scenario": ["grid-collapse"],
+    "image": "/images/products/sol-bivvy.jpg",
+    "specs": {
+      "weight": "85g",
+      "packed_size": "Fist-sized (10cm x 7cm x 4cm)",
+      "material": "Heat-reflective PET film",
+      "heat_reflection": "90%",
+      "waterproof": "Yes",
+      "windproof": "Yes",
+      "dimensions": "91cm x 213cm (fits full body)"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B0058P0R9Q?tag=survivalite-21", "price": 12.99, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=sol+emergency+bivvy", "price": 11.50, "currency": "GBP" },
+      { "store": "Go Outdoors", "url": "https://www.gooutdoors.co.uk/search?q=sol+emergency+bivvy", "price": 13.99, "currency": "GBP" },
+      { "store": "Cotswold Outdoor", "url": "https://www.cotswoldoutdoor.com/search?q=sol+bivvy", "price": 14.50, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "leatherman-wave-plus",
+    "name": "Leatherman Wave+ Multi-Tool",
+    "slug": "leatherman-wave-plus",
+    "category": "light-tools",
+    "brand": "Leatherman",
+    "description": "The most versatile multi-tool ever made, now with replaceable wire cutters. 18 tools in one — pliers, knives, saw, scissors, files, screwdrivers, bottle opener, and more.",
+    "rating": 4.8,
+    "featured": true,
+    "scenario": ["grid-collapse", "supply-chain-collapse"],
+    "image": "/images/products/leatherman-wave.jpg",
+    "specs": {
+      "tools": "18",
+      "closed_length": "10cm",
+      "weight": "241g",
+      "blade_steel": "420HC stainless steel",
+      "handle_material": "Stainless steel",
+      "sheath": "Leather or nylon (included)",
+      "warranty": "25 years",
+      "locking": "Liner lock on all blades"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B01JMYR1CQ?tag=survivalite-21", "price": 109.95, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=leatherman+wave+plus", "price": 99.99, "currency": "GBP" },
+      { "store": "Go Outdoors", "url": "https://www.gooutdoors.co.uk/search?q=leatherman+wave", "price": 114.99, "currency": "GBP" },
+      { "store": "Cotswold Outdoor", "url": "https://www.cotswoldoutdoor.com/search?q=leatherman+wave", "price": 109.95, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "mission-dark-faraday-bag",
+    "name": "Mission Dark Faraday Bag (Large)",
+    "slug": "mission-dark-faraday-bag",
+    "category": "emp-protection",
+    "brand": "Mission Darkness",
+    "description": "Military-grade EMP protection for your critical electronics. Protects phones, radios, tablets, and power banks from electromagnetic pulses caused by nuclear detonation or directed energy weapons.",
+    "rating": 4.5,
+    "featured": false,
+    "scenario": ["grid-collapse"],
+    "image": "/images/products/faraday-bag.jpg",
+    "specs": {
+      "size": "Large (35cm x 25cm)",
+      "attenuation": ">70dB (military-grade)",
+      "material": "Multi-layer RF-shielded fabric with nickel/copper ripstop",
+      "closure": "Faraday-tested hook & loop seal",
+      "capacity": "Fits laptop, tablet, phone, radio, power bank",
+      "testing": "Validated with RF meter"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B07D4XLQ8Z?tag=survivalite-21", "price": 59.95, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=mission+dark+faraday+bag", "price": 54.99, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=faraday+bag", "price": 64.95, "currency": "GBP" },
+      { "store": "PreppersShop UK", "url": "https://preppersshop.co.uk/search?q=faraday", "price": 57.50, "currency": "GBP" }
+    ]
+  },
+  {
+    "id": "cleanwaste-go-anywhere-toilet",
+    "name": "Cleanwaste Go Anywhere Portable Toilet Kit",
+    "slug": "cleanwaste-go-anywhere-toilet",
+    "category": "sanitation",
+    "brand": "Cleanwaste",
+    "description": "When the sewage system fails and sanitation breaks down, this portable toilet system keeps you clean and disease-free. Includes foldable toilet seat, privacy tent, and waste bags with proprietary gel.",
+    "rating": 4.4,
+    "featured": false,
+    "scenario": ["supply-chain-collapse", "grid-collapse"],
+    "image": "/images/products/cleanwaste-toilet.jpg",
+    "specs": {
+      "includes": "Foldable toilet seat, privacy tent (6ft tall), waste bags (12), gel powder",
+      "weight": "3.2kg",
+      "waste_bag_capacity": "Each bag holds 5+ uses",
+      "odour_control": "Proprietary gel neutralises odour",
+      "biodegradability": "Waste bags are biodegradable",
+      "setup_time": "Under 2 minutes"
+    },
+    "affiliateLinks": [
+      { "store": "Amazon UK", "url": "https://www.amazon.co.uk/dp/B005GDJN3S?tag=survivalite-21", "price": 89.99, "currency": "GBP" },
+      { "store": "eBay UK", "url": "https://www.ebay.co.uk/sch/i.html?_nkw=cleanwaste+go+anywhere+toilet", "price": 84.99, "currency": "GBP" },
+      { "store": "SurvivalAids", "url": "https://www.survivalaids.com/search?q=portable+toilet", "price": 94.95, "currency": "GBP" },
+      { "store": "Go Outdoors", "url": "https://www.gooutdoors.co.uk/search?q=portable+toilet", "price": 92.00, "currency": "GBP" }
+    ]
+  }
+]

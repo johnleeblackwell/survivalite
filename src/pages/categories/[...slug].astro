@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  return categories.map(c => ({
+    params: { slug: c.data.slug },
+    props: { category: c },
+  }));
+}
+
+const { category } = Astro.props;
+const { data } = category;
+
+const products = (await getCollection('products'))
+  .filter(p => p.data.category === data.slug)
+  .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0));
+---
+
+<Layout title={`${data.name} — Survival Gear`} description={data.description}>
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="mb-8">
+      <a href="/categories" class="text-sm text-charcoal-light hover:text-od-green">&larr; All Categories</a>
+      <h1 class="text-3xl md:text-4xl font-heading font-bold mt-2">{data.name}</h1>
+      <p class="text-charcoal-light mt-2 max-w-2xl">{data.description}</p>
+      {data.threat && (
+        <span class="inline-block mt-3 bg-safety-orange/10 text-safety-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+          &#9888; {data.threat.replace(/-/g, ' ')} Scenario
+        </span>
+      )}
+    </div>
+
+    {products.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {products.map(product => {
+          const lowest = product.data.affiliateLinks.reduce((a, b) => a.price < b.price ? a : b);
+          return (
+            <a href={`/products/${product.data.slug}`} class="group bg-white rounded-xl border border-tan-light overflow-hidden hover:shadow-lg hover:border-od-green transition-all">
+              <div class="aspect-[4/3] bg-charcoal-light flex items-center justify-center text-parchment/20 text-sm">
+                [ {product.data.name.substring(0, 25)} ]
+              </div>
+              <div class="p-4">
+                {product.data.featured && (
+                  <span class="inline-block text-xs font-semibold text-safety-orange uppercase tracking-wider mb-1">RECOMMENDED</span>
+                )}
+                <h2 class="font-heading font-semibold group-hover:text-od-green transition-colors">{product.data.name}</h2>
+                <p class="text-sm text-charcoal-light mt-1 line-clamp-2">{product.data.description}</p>
+                <div class="flex items-center justify-between mt-3">
+                  <span class="text-lg font-bold text-od-green">£{lowest.price.toFixed(2)}</span>
+                  <span class="text-xs text-charcoal-light">{lowest.store}</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    ) : (
+      <div class="text-center py-16 bg-parchment-dark rounded-xl">
+        <p class="text-charcoal-light">No products in this category yet. Check back soon.</p>
+      </div>
+    )}
+  </div>
+</Layout>

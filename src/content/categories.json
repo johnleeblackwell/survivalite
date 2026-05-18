@@ -1,0 +1,82 @@
+[
+  {
+    "id": "off-grid-power",
+    "name": "Off-Grid Power",
+    "slug": "off-grid-power",
+    "description": "Solar generators, portable power stations, and solar panels to keep your devices running when the grid goes dark.",
+    "order": 1,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "water-purification",
+    "name": "Water Purification",
+    "slug": "water-purification",
+    "description": "Water filters, purifiers, and storage solutions for when mains water stops flowing.",
+    "order": 2,
+    "threat": "supply-chain-collapse"
+  },
+  {
+    "id": "long-term-food",
+    "name": "Long-Term Food",
+    "slug": "long-term-food",
+    "description": "Freeze-dried meals, MREs, and bulk food storage for weeks or months without supermarkets.",
+    "order": 3,
+    "threat": "supply-chain-collapse"
+  },
+  {
+    "id": "communications",
+    "name": "Communications",
+    "slug": "communications",
+    "description": "Ham radios, emergency radios, two-way radios, and signal equipment for when the internet and phone networks fail.",
+    "order": 4,
+    "threat": "communications-failure"
+  },
+  {
+    "id": "medical-first-aid",
+    "name": "Medical & First Aid",
+    "slug": "medical-first-aid",
+    "description": "Trauma kits, first aid supplies, and medical equipment for when healthcare access is compromised.",
+    "order": 5,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "bug-out-gear",
+    "name": "Bug-Out Gear",
+    "slug": "bug-out-gear",
+    "description": "Bug-out bags, tactical packs, and grab-and-go kits for rapid evacuation scenarios.",
+    "order": 6,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "shelter-warmth",
+    "name": "Shelter & Warmth",
+    "slug": "shelter-warmth",
+    "description": "Emergency shelters, sleeping bags, bivvy bags, wool blankets, and portable heating for when central heating fails.",
+    "order": 7,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "light-tools",
+    "name": "Light & Tools",
+    "slug": "light-tools",
+    "description": "Head torches, tactical flashlights, multi-tools, and hand tools essential for survival scenarios.",
+    "order": 8,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "emp-protection",
+    "name": "EMP Protection",
+    "slug": "emp-protection",
+    "description": "Faraday bags, EMP-shielded storage, and surge protection for safeguarding electronics against electromagnetic pulses.",
+    "order": 9,
+    "threat": "grid-collapse"
+  },
+  {
+    "id": "sanitation",
+    "name": "Sanitation",
+    "slug": "sanitation",
+    "description": "Portable toilets, hygiene kits, and sanitation supplies for maintaining health when infrastructure collapses.",
+    "order": 10,
+    "threat": "supply-chain-collapse"
+  }
+]

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Affiliate Disclosure">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-6">Affiliate Disclosure</h1>
+    <div class="prose prose-lg max-w-none text-charcoal-light">
+      <p>Survivalite is committed to full transparency about how we generate revenue.</p>
+
+      <h2>Affiliate Links</h2>
+      <p>Some links on this website are affiliate links. This means that if you click on a link and make a purchase, we may receive a small commission at no additional cost to you.</p>
+      <p>We are a participant in the following affiliate programmes:</p>
+      <ul>
+        <li><strong>Amazon EU Associates Programme</strong> — an advertising programme that allows us to earn fees by linking to Amazon.co.uk</li>
+        <li><strong>eBay Partner Network</strong> — an advertising programme that allows us to earn fees by linking to eBay.co.uk</li>
+        <li><strong>Awin</strong> — an affiliate network that connects us with merchants including Cotswold Outdoor, Go Outdoors, SurvivalAids, PreppersShop UK, and others</li>
+      </ul>
+
+      <h2>Our Integrity</h2>
+      <p>Affiliate relationships do not influence our product recommendations. We only recommend gear we believe is genuinely useful for survival and prepping scenarios. If a product is poor quality, we will not recommend it regardless of commission rates.</p>
+
+      <h2>Price & Availability</h2>
+      <p>Prices and product availability are accurate at the time of publication but may change. We recommend checking the retailer's website for the most current pricing.</p>
+
+      <h2>Questions</h2>
+      <p>If you have any questions about our affiliate relationships, please <a href="/contact" class="text-od-green underline">contact us</a>.</p>
+
+      <p class="text-sm mt-8"><em>Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</em></p>
+    </div>
+  </div>
+</Layout>
